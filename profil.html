@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sagara Terta Wijaksana — Profil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:    #0a0f1e;
+      --navy2:   #0f1729;
+      --slate:   #1e2d4a;
+      --blue:    #2563eb;
+      --electric:#3b82f6;
+      --orange:  #f97316;
+      --white:   #ffffff;
+      --muted:   #94a3b8;
+      --border:  #1e3a5f;
+      --surface: #111827;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--navy);
+      font-family: 'Space Grotesk', sans-serif;
+      padding: 2rem;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        radial-gradient(ellipse at 15% 15%, #2563eb18 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 85%, #f9731612 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 10%, #3b82f610 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .card {
+      position: relative; z-index: 1;
+      width: 340px;
+      background: var(--navy2);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .code-strip {
+      background: var(--navy);
+      padding: 10px 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: #475569;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dr{background:#ef4444;} .dy{background:#eab308;} .dg{background:#22c55e;}
+    .ct{color:#3b82f6;} .cn{color:#f97316;}
+    .cursor{display:inline-block;width:6px;height:11px;background:#22c55e;vertical-align:middle;animation:blink 1s step-end infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+    .av-section {
+      padding: 1.75rem 1.75rem 0;
+      display: flex; align-items: flex-end; gap: 1rem;
+    }
+    .av-frame { position: relative; flex-shrink: 0; width: 80px; height: 80px; }
+    .av-frame svg { position: absolute; top: -6px; left: -6px; width: 92px; height: 92px; animation: spin 12s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .av-circle {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #f97316);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 700; color: white;
+      letter-spacing: -1px; border: 3px solid var(--navy2);
+      font-family: 'Space Mono', monospace;
+    }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #052e16; border: 1px solid #166534;
+      border-radius: 99px; padding: 3px 9px;
+      font-size: 11px; color: #4ade80; font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .sdot { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; animation: pulse 2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .school { font-size: 11px; color: var(--muted); }
+
+    .card-body { padding: 1.1rem 1.75rem 1.5rem; }
+
+    .name { font-size: 21px; font-weight: 700; color: #f1f5f9; line-height: 1.2; margin-bottom: 2px; }
+    .name span { color: var(--electric); }
+
+    .role-line {
+      font-size: 11px; font-weight: 600; color: var(--orange);
+      letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px;
+    }
+
+    .bio { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+
+    .tech-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .tech {
+      font-size: 11px; font-weight: 600; padding: 4px 10px;
+      border-radius: 6px; font-family: 'Space Mono', monospace;
+    }
+    .tj { background: #1c0a00; color: #fb923c; border: 1px solid #7c2d12; }
+    .th { background: #1a0010; color: #f472b6; border: 1px solid #831843; }
+    .tc { background: #0c1a3a; color: #60a5fa; border: 1px solid #1e3a8a; }
+    .tm { background: #052e16; color: #4ade80; border: 1px solid #14532d; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 16px; }
+    .stat {
+      background: #0a0f1e; border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 8px; text-align: center;
+    }
+    .stat-num { font-size: 18px; font-weight: 700; color: var(--electric); font-family: 'Space Mono', monospace; }
+    .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+    .divider { height: 1px; background: var(--border); margin-bottom: 14px; }
+
+    .social-row { display: flex; gap: 7px; margin-bottom: 14px; }
+    .soc {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; cursor: pointer; border: none; text-decoration: none;
+      transition: transform .15s, opacity .15s;
+    }
+    .soc:hover { transform: translateY(-2px); opacity: .85; }
+    .se  { background: linear-gradient(135deg, #1d4ed8, #2563eb); }
+    .st  { background: #0a0f1e; border: 1px solid var(--border); }
+    .si  { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+    .sth { background: #1a1a2e; border: 1px solid #334155; }
+
+    .cta {
+      display: block; width: 100%; padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #f97316);
+      color: white; font-size: 14px; font-weight: 700;
+      text-align: center; border: none; cursor: pointer;
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: .04em; text-decoration: none;
+      transition: opacity .15s, transform .15s;
+    }
+    .cta:hover { opacity: .9; transform: scale(.99); }
+
+    .card-foot {
+      background: var(--navy);
+      border-top: 1px solid var(--border);
+      padding: 7px 1.75rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .fl { font-size: 10px; color: #3b82f6; font-family: 'Space Mono', monospace; }
+    .fr { font-size: 10px; color: #334155; font-family: 'Space Mono', monospace; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+
+    <div class="code-strip">
+      <div class="dot dr"></div><div class="dot dy"></div><div class="dot dg"></div>
+      <span class="ct">class&nbsp;</span>
+      <span class="cn">SagaraTertaWijaksana</span>
+      <span class="ct">&nbsp;{</span>
+      <span class="cursor"></span>
+    </div>
+
+    <div class="av-section">
+      <div class="av-frame">
+        <svg viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="46" cy="46" r="43" stroke="url(#mg)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <defs>
+            <linearGradient id="mg" x1="0" y1="0" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#f97316"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="av-circle">SW</div>
+      </div>
+      <div>
+        <div class="status-pill"><div class="sdot"></div>Aktif belajar</div>
+        <div class="school">SMKN 15 Jakarta · Kelas 10</div>
+      </div>
+    </div>
+
+    <div class="card-body">
+      <div class="name">Sagara Terta<br><span>Wijaksana</span></div>
+      <div class="role-line">▸ Pelajar RPL · Student Developer</div>
+
+      <div class="bio">
+        Yo! Siswa RPL yang lagi ngebangun skill dari nol — ngulik Java,
+        ngedesain web, dan ngerti database. Proses panjang, tapi gue
+        jalanin satu commit dalam satu waktu. 💻
+      </div>
+
+      <div class="tech-row">
+        <span class="tech tj">☕ Java</span>
+        <span class="tech th">🌐 HTML</span>
+        <span class="tech tc">🎨 CSS</span>
+        <span class="tech tm">🗄️ MySQL</span>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-lbl">Tech Stack</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10</div>
+          <div class="stat-lbl">Kelas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">∞</div>
+          <div class="stat-lbl">Semangat</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="social-row">
+        <a class="soc se" href="mailto:sagara@email.com" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        </a>
+        <a class="soc st" href="https://tiktok.com/@username" target="_blank" title="TikTok">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.84a8.2 8.2 0 0 0 4.78 1.52V6.93a4.84 4.84 0 0 1-1.01-.24z"/></svg>
+        </a>
+        <a class="soc si" href="https://instagram.com/username" target="_blank" title="Instagram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="soc sth" href="https://threads.net/@username" target="_blank" title="Threads">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 1.216-.02 4.462-.232 6.39-3.409l1.961.667c-1.948 3.21-5.159 4.388-8.126 4.433z"/></svg>
+        </a>
+      </div>
+
+      <a class="cta" href="#">▸ Lihat Profil Lengkap</a>
+    </div>
+
+    <div class="card-foot">
+      <span class="fl">// RPL · SMKN 15 JKT</span>
+      <span class="fr">v2.0.0</span>
+    </div>
+
+  </div>
+
+</body>
+</html>
